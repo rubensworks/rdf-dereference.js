@@ -19,6 +19,14 @@ Usage:
   process.exit(1);
 }
 
+// Stop once the reader of the output is gone, such as with | head, instead of crashing on EPIPE
+process.stdout.on('error', (error: NodeJS.ErrnoException) => {
+  if (error.code !== 'EPIPE') {
+    console.error(error);
+  }
+  process.exit(error.code === 'EPIPE' ? 0 : 1);
+});
+
 rdfDereferencer.dereference(args[0], {localFiles: true})
   .then((out: IActorDereferenceRdfOutput) => {
     process.stdout.write('[');
