@@ -129,7 +129,7 @@
     "ts-jest": "^29.4.6",
     "typescript": "^6.0.0",
     "webpack": "^5.0.0",
-    "webpack-cli": "^7.0.0"
+    "webpack-cli": "^8.0.0"
   },
   "browser": {
     "./engine-default.js": "./engine-browser.js",
